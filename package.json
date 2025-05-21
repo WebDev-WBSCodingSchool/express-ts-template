@@ -1,0 +1,27 @@
+{
+  "name": "express-ts-template",
+  "version": "1.0.0",
+  "main": "app.ts",
+  "type": "module",
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "type-check": "tsc",
+    "dev": "tsx watch --env-file=.env src/app.ts",
+    "start": "tsx src/app.ts"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run type-check"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.15.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/node": "^22.15.19",
+    "simple-git-hooks": "^2.13.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "zod": "^3.25.13"
+  }
+}
