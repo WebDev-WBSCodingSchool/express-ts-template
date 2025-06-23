@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from 'express';
 
-export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
+const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   process.env.NODE_ENV !== 'production' && console.error(err.stack);
   if (err instanceof Error) {
     if (err.cause) {
@@ -14,3 +14,5 @@ export const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
   res.status(500).json({ message: 'Internal server error' });
   return;
 };
+
+export default errorHandler;

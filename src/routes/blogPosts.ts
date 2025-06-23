@@ -5,11 +5,11 @@ import {
   getBlogPostById,
   updateBlogPost,
   deleteBlogPost
-} from '@/controllers/blogPost.controller';
+} from '@/controllers';
 
 const blogPostRouter = Router();
 
 blogPostRouter.route('/').get(getAllBlogPosts).post(createBlogPost);
 blogPostRouter.route('/:id').get(getBlogPostById).put(updateBlogPost).delete(deleteBlogPost);
 
-export { blogPostRouter };
+export default blogPostRouter;

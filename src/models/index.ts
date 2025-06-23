@@ -1,3 +1,1 @@
-import { BlogPostModel } from './blogPost.model';
-
-export { BlogPostModel };
+export { default as BlogPost } from './BlogPost';

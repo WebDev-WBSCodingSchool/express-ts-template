@@ -1,12 +1,12 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import { Schema, Document, model } from 'mongoose';
 
-export interface BlogPostDocument extends Document {
+interface IBlogPostDocument extends Document {
   title: string;
   content: string;
   createdAt: Date;
 }
 
-const blogPostSchema = new Schema<BlogPostDocument>(
+const blogPostSchema = new Schema<IBlogPostDocument>(
   {
     title: {
       type: String,
@@ -23,4 +23,6 @@ const blogPostSchema = new Schema<BlogPostDocument>(
   }
 );
 
-export const BlogPostModel = mongoose.model<BlogPostDocument>('BlogPost', blogPostSchema);
+const BlogPost = model<IBlogPostDocument>('BlogPost', blogPostSchema);
+
+export default BlogPost;

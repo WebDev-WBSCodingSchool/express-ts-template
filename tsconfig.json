@@ -1,14 +1,24 @@
 {
   "compilerOptions": {
-    "strict": true,
-    "noEmit": true,
-    "target": "ESNext",
-    "moduleDetection": "force",
-    "module": "Preserve",
-    "resolveJsonModule": true,
+    /* Base Options: */
     "esModuleInterop": true,
-    "isolatedModules": true,
     "skipLibCheck": true,
+    "target": "es2022",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "moduleDetection": "force",
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    /* Strictness */
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    /* Node Stuff */
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "module": "preserve",
+    "noEmit": true,
+    /* Paths */
     "baseUrl": "./src",
     "paths": {
       "@/*": ["*"]

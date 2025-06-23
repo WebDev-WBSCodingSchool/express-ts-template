@@ -1,16 +1,17 @@
-import express from 'express';
 import '@/db';
-import { blogPostRouter } from '@/routes/blogPost.routes';
-import { errorHandler } from '@/middlewares/errorHandler';
+import express from 'express';
+import { blogPostRouter } from '@/routes';
+import { addSomethingToReq, errorHandler, notFoundHandler } from '@/middlewares';
 
 const app = express();
 const port = process.env.PORT || '3000';
 
 app.use(express.json());
+app.use(addSomethingToReq);
+
 app.use('/blog', blogPostRouter);
-app.use('*splat', () => {
-  throw new Error('Not Found', { cause: { status: 404 } });
-});
+
+app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
 app.listen(port, () => {
