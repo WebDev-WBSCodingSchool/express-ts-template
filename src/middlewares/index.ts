@@ -1,3 +1,3 @@
-export { default as addSomethingToReq } from './addSomethingToReq';
-export { default as errorHandler } from './errorHandler';
-export { default as notFoundHandler } from './notFoundHandler';
+export { default as errorHandler } from './errorHandler.js';
+export { default as notFoundHandler } from './notFoundHandler.js';
+export { default as validateBodyZod } from './validateBodyZod.js';

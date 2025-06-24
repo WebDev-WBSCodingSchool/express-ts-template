@@ -5,11 +5,20 @@ import {
   getBlogPostById,
   updateBlogPost,
   deleteBlogPost
-} from '@/controllers';
+} from '#controllers';
+import { validateBodyZod } from '#middlewares';
+import { blogPostInputSchema } from '#schemas';
 
 const blogPostRouter = Router();
 
-blogPostRouter.route('/').get(getAllBlogPosts).post(createBlogPost);
-blogPostRouter.route('/:id').get(getBlogPostById).put(updateBlogPost).delete(deleteBlogPost);
+blogPostRouter
+  .route('/')
+  .get(getAllBlogPosts)
+  .post(validateBodyZod(blogPostInputSchema), createBlogPost);
+blogPostRouter
+  .route('/:id')
+  .get(getBlogPostById)
+  .put(validateBodyZod(blogPostInputSchema), updateBlogPost)
+  .delete(deleteBlogPost);
 
 export default blogPostRouter;

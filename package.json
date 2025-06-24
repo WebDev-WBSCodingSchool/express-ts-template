@@ -3,24 +3,27 @@
   "version": "1.0.0",
   "main": "app.ts",
   "type": "module",
-  "scripts": {
-    "prepare": "simple-git-hooks",
-    "type-check": "tsc",
-    "dev": "tsx watch --env-file=.env src/app.ts",
-    "start": "tsx src/app.ts"
+  "imports": {
+    "#controllers": "./dist/controllers/index.js",
+    "#middlewares": "./dist/middlewares/index.js",
+    "#models": "./dist/models/index.js",
+    "#routes": "./dist/routes/index.js",
+    "#schemas": "./dist/schemas/index.js",
+    "#db": "./dist/db.js"
   },
-  "simple-git-hooks": {
-    "pre-commit": "npm run type-check"
+  "scripts": {
+    "dev": "node --watch --experimental-transform-types --disable-warning=ExperimentalWarning --env-file=.env src/app.ts",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node --env-file=.env dist/app.js"
   },
   "dependencies": {
     "express": "^5.1.0",
-    "mongoose": "^8.16.0",
-    "tsx": "^4.20.3"
+    "mongoose": "^8.16.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^24.0.3",
-    "simple-git-hooks": "^2.13.0",
     "typescript": "^5.8.3",
     "zod": "^3.25.67"
   }

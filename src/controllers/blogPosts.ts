@@ -1,18 +1,15 @@
 import type { RequestHandler } from 'express';
-import type { BlogPostDTO, BlogPostInputDTO } from '@/types';
+import type { BlogPostDTO, BlogPostInputDTO } from '#types';
 import { z } from 'zod/v4';
-import { blogPostInputSchema } from '@/schemas';
-import { BlogPost } from '@/models';
+import { blogPostInputSchema } from '#schemas';
+import { BlogPost } from '#models';
 
 export const createBlogPost: RequestHandler<unknown, BlogPostDTO, BlogPostInputDTO> = async (
   req,
   res
 ) => {
-  const { data, error, success } = blogPostInputSchema.safeParse(req.body);
-  if (!success) {
-    throw new Error(z.prettifyError(error), { cause: { status: 400 } });
-  }
-  const newPostDoc = await BlogPost.create(data);
+  const body = req.sanitizedBody as z.infer<typeof blogPostInputSchema>;
+  const newPostDoc = await BlogPost.create(body);
   const newPost = newPostDoc.toJSON<BlogPostDTO>({ versionKey: false });
   res.status(201).json(newPost);
 };

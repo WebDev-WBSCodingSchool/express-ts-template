@@ -9,7 +9,8 @@ export const blogPostInputSchema = z.object({
   })
 });
 
-export const blogPostSchema = blogPostInputSchema.extend({
+export const blogPostSchema = z.object({
   _id: z.string(),
+  ...blogPostInputSchema.shape,
   createdAt: z.string()
 });
