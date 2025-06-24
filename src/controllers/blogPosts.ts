@@ -1,6 +1,10 @@
 import type { RequestHandler } from 'express';
-import type { BlogPostDTO, BlogPostInputDTO } from '#types';
+import { z } from 'zod/v4';
 import { BlogPost } from '#models';
+import { blogPostInputSchema, blogPostSchema } from '#schemas';
+
+type BlogPostInputDTO = z.infer<typeof blogPostInputSchema>;
+type BlogPostDTO = z.infer<typeof blogPostSchema>;
 
 export const createBlogPost: RequestHandler<unknown, BlogPostDTO, BlogPostInputDTO> = async (
   req,
