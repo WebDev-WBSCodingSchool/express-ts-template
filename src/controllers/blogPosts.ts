@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
-import { z } from 'zod/v4';
+import type { z } from 'zod/v4';
+import type { blogPostInputSchema, blogPostSchema } from '#schemas';
 import { BlogPost } from '#models';
-import { blogPostInputSchema, blogPostSchema } from '#schemas';
 
 type BlogPostInputDTO = z.infer<typeof blogPostInputSchema>;
 type BlogPostDTO = z.infer<typeof blogPostSchema>;
