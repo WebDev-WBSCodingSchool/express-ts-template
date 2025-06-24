@@ -5,11 +5,17 @@ import { z } from 'zod/v4';
 const validateBodyZod =
   (zodSchema: ZodObject): RequestHandler =>
   (req, res, next) => {
-    const { data, error } = zodSchema.safeParse(req.body);
-    if (error) {
-      next(new Error(z.prettifyError(error), { cause: 400 }));
+    const { data, error, success } = zodSchema.safeParse(req.body);
+    if (!success) {
+      next(
+        new Error(z.prettifyError(error), {
+          cause: {
+            status: 400
+          }
+        })
+      );
     } else {
-      req.sanitizedBody = data;
+      req.body = data;
       next();
     }
   };
