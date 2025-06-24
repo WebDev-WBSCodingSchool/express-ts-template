@@ -1,1 +1,1 @@
-export { default as BlogPost } from './BlogPost.js';
+export { default as BlogPost } from './BlogPost.ts';

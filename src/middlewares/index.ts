@@ -1,3 +1,3 @@
-export { default as errorHandler } from './errorHandler.js';
-export { default as notFoundHandler } from './notFoundHandler.js';
-export { default as validateBodyZod } from './validateBodyZod.js';
+export { default as errorHandler } from './errorHandler.ts';
+export { default as notFoundHandler } from './notFoundHandler.ts';
+export { default as validateBodyZod } from './validateBodyZod.ts';
