@@ -1,1 +1,1 @@
-export * from './blogPosts';
+export * from './blogPosts.ts';

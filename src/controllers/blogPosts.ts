@@ -1,18 +1,16 @@
 import type { RequestHandler } from 'express';
-import type { BlogPostDTO, BlogPostInputDTO } from '@/types';
-import { z } from 'zod/v4';
-import { blogPostInputSchema } from '@/schemas';
-import { BlogPost } from '@/models';
+import type { z } from 'zod/v4';
+import type { blogPostInputSchema, blogPostSchema } from '#schemas';
+import { BlogPost } from '#models';
+
+type BlogPostInputDTO = z.infer<typeof blogPostInputSchema>;
+type BlogPostDTO = z.infer<typeof blogPostSchema>;
 
 export const createBlogPost: RequestHandler<unknown, BlogPostDTO, BlogPostInputDTO> = async (
   req,
   res
 ) => {
-  const { data, error, success } = blogPostInputSchema.safeParse(req.body);
-  if (!success) {
-    throw new Error(z.prettifyError(error), { cause: { status: 400 } });
-  }
-  const newPostDoc = await BlogPost.create(data);
+  const newPostDoc = await BlogPost.create(req.body);
   const newPost = newPostDoc.toJSON<BlogPostDTO>({ versionKey: false });
   res.status(201).json(newPost);
 };
@@ -40,11 +38,7 @@ export const updateBlogPost: RequestHandler<{ id: string }, BlogPostDTO, BlogPos
   req,
   res
 ) => {
-  const { data, error, success } = blogPostInputSchema.safeParse(req.body);
-  if (!success) {
-    throw new Error(z.prettifyError(error), { cause: { status: 400 } });
-  }
-  const updated = await BlogPost.findByIdAndUpdate(req.params.id, data, { new: true })
+  const updated = await BlogPost.findByIdAndUpdate(req.params.id, req.body, { new: true })
     .lean<BlogPostDTO>()
     .select('-__v');
   if (!updated) {

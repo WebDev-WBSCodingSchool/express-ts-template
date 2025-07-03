@@ -1,3 +1,3 @@
-export { default as addSomethingToReq } from './addSomethingToReq';
-export { default as errorHandler } from './errorHandler';
-export { default as notFoundHandler } from './notFoundHandler';
+export { default as errorHandler } from './errorHandler.ts';
+export { default as notFoundHandler } from './notFoundHandler.ts';
+export { default as validateBodyZod } from './validateBodyZod.ts';

@@ -3,24 +3,46 @@
   "version": "1.0.0",
   "main": "app.ts",
   "type": "module",
-  "scripts": {
-    "prepare": "simple-git-hooks",
-    "type-check": "tsc",
-    "dev": "tsx watch --env-file=.env src/app.ts",
-    "start": "tsx src/app.ts"
+  "imports": {
+    "#controllers": {
+      "development": "./src/controllers/index.ts",
+      "default": "./dist/controllers/index.js"
+    },
+    "#middlewares": {
+      "development": "./src/middlewares/index.ts",
+      "default": "./dist/middlewares/index.js"
+    },
+    "#models": {
+      "development": "./src/models/index.ts",
+      "default": "./dist/models/index.js"
+    },
+    "#routes": {
+      "development": "./src/routes/index.ts",
+      "default": "./dist/routes/index.js"
+    },
+    "#schemas": {
+      "development": "./src/schemas/index.ts",
+      "default": "./dist/schemas/index.js"
+    },
+    "#db": {
+      "development": "./src/db.ts",
+      "default": "./dist/db.js"
+    }
   },
-  "simple-git-hooks": {
-    "pre-commit": "npm run type-check"
+  "scripts": {
+    "dev": "node --watch --conditions development --experimental-transform-types --disable-warning=ExperimentalWarning --env-file=.env.development.local src/app.ts",
+    "prebuild": "rm -rf dist",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node --env-file=.env.production.local dist/app.js"
   },
   "dependencies": {
     "express": "^5.1.0",
-    "mongoose": "^8.16.0",
-    "tsx": "^4.20.3"
+    "mongoose": "^8.16.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.3",
     "@types/node": "^24.0.3",
-    "simple-git-hooks": "^2.13.0",
     "typescript": "^5.8.3",
     "zod": "^3.25.67"
   }
