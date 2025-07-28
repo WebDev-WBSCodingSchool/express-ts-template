@@ -10,8 +10,7 @@ export const createBlogPost: RequestHandler<unknown, BlogPostDTO, BlogPostInputD
   req,
   res
 ) => {
-  const newPostDoc = await BlogPost.create(req.body);
-  const newPost = newPostDoc.toJSON<BlogPostDTO>({ versionKey: false });
+  const newPost = await BlogPost.create<BlogPostInputDTO>(req.body);
   res.status(201).json(newPost);
 };
 
@@ -19,7 +18,7 @@ export const getAllBlogPosts: RequestHandler<unknown, BlogPostDTO[], unknown> = 
   req,
   res
 ) => {
-  const posts = await BlogPost.find().lean<BlogPostDTO[]>().select('-__v').sort({ createdAt: -1 });
+  const posts = await BlogPost.find().lean().sort({ createdAt: -1 });
   res.status(200).json(posts);
 };
 
@@ -27,10 +26,8 @@ export const getBlogPostById: RequestHandler<{ id: string }, BlogPostDTO, unknow
   req,
   res
 ) => {
-  const post = await BlogPost.findById(req.params.id).lean<BlogPostDTO>().select('-__v');
-  if (!post) {
-    throw new Error('Post not found', { cause: { status: 404 } });
-  }
+  const post = await BlogPost.findById(req.params.id).lean();
+  if (!post) throw new Error('Post not found', { cause: { status: 404 } });
   res.status(200).json(post);
 };
 
@@ -38,12 +35,8 @@ export const updateBlogPost: RequestHandler<{ id: string }, BlogPostDTO, BlogPos
   req,
   res
 ) => {
-  const updated = await BlogPost.findByIdAndUpdate(req.params.id, req.body, { new: true })
-    .lean<BlogPostDTO>()
-    .select('-__v');
-  if (!updated) {
-    throw new Error('Post not found', { cause: { status: 404 } });
-  }
+  const updated = await BlogPost.findByIdAndUpdate(req.params.id, req.body, { new: true }).lean();
+  if (!updated) throw new Error('Post not found', { cause: { status: 404 } });
   res.status(200).json(updated);
 };
 
@@ -52,8 +45,6 @@ export const deleteBlogPost: RequestHandler<{ id: string }, { message: string }>
   res
 ) => {
   const deleted = await BlogPost.findByIdAndDelete(req.params.id);
-  if (!deleted) {
-    throw new Error('Post not found', { cause: { status: 404 } });
-  }
+  if (!deleted) throw new Error('Post not found', { cause: { status: 404 } });
   res.status(200).json({ message: 'Blog post deleted successfully' });
 };

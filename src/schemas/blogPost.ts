@@ -1,4 +1,5 @@
 import { z } from 'zod/v4';
+import { Types } from 'mongoose';
 
 export const blogPostInputSchema = z
   .object({
@@ -13,8 +14,8 @@ export const blogPostInputSchema = z
 
 export const blogPostSchema = z
   .object({
-    _id: z.string(),
+    _id: z.instanceof(Types.ObjectId),
     ...blogPostInputSchema.shape,
-    createdAt: z.string()
+    createdAt: z.date()
   })
   .strict();
