@@ -1,1 +1,1 @@
-export { default as blogPostRouter } from './blogPosts.ts';
+export { default as blogPostRoutes } from './blogPostRoutes.ts';

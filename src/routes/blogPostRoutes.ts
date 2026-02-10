@@ -6,19 +6,19 @@ import {
   updateBlogPost,
   deleteBlogPost
 } from '#controllers';
-import { validateBodyZod } from '#middlewares';
+import { validateBody } from '#middleware';
 import { blogPostInputSchema } from '#schemas';
 
-const blogPostRouter = Router();
+const blogPostRoutes = Router();
 
-blogPostRouter
+blogPostRoutes
   .route('/')
   .get(getAllBlogPosts)
-  .post(validateBodyZod(blogPostInputSchema), createBlogPost);
-blogPostRouter
+  .post(validateBody(blogPostInputSchema), createBlogPost);
+blogPostRoutes
   .route('/:id')
   .get(getBlogPostById)
-  .put(validateBodyZod(blogPostInputSchema), updateBlogPost)
+  .put(validateBody(blogPostInputSchema), updateBlogPost)
   .delete(deleteBlogPost);
 
-export default blogPostRouter;
+export default blogPostRoutes;
