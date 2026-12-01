@@ -71,7 +71,7 @@ To add a feature, create a folder such as `src/users/` with `users.routes.ts`, `
 | PUT    | `/posts/:id` | Replace a post (`title`, `content`) |
 | DELETE | `/posts/:id` | Delete a post                       |
 
-An invalid body returns `400` with the validation messages. An unknown id or path returns `404`.
+An invalid body returns `400` with the validation messages. An id that does not exist, or an unknown path, returns `404`.
 
 ## Scripts
 
