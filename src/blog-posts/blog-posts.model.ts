@@ -17,6 +17,4 @@ const blogPostSchema = new Schema(
   }
 );
 
-const BlogPost = model('BlogPost', blogPostSchema);
-
-export default BlogPost;
+export const BlogPost = model('BlogPost', blogPostSchema);

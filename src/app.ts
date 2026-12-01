@@ -1,7 +1,7 @@
 import '#db';
 import express from 'express';
-import { blogPostRoutes } from '#routes';
 import { errorHandler, notFoundHandler } from '#middleware';
+import { blogPostRoutes } from './blog-posts/blog-posts.routes.ts';
 
 const app = express();
 const port = process.env.PORT || '3000';

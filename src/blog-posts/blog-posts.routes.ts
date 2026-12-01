@@ -1,15 +1,15 @@
 import { Router } from 'express';
+import { validateBody } from '#middleware';
 import {
   createBlogPost,
   getAllBlogPosts,
   getBlogPostById,
   updateBlogPost,
   deleteBlogPost
-} from '#controllers';
-import { validateBody } from '#middleware';
-import { blogPostInputSchema } from '#schemas';
+} from './blog-posts.controller.ts';
+import { blogPostInputSchema } from './blog-posts.schemas.ts';
 
-const blogPostRoutes = Router();
+export const blogPostRoutes = Router();
 
 blogPostRoutes
   .route('/')
@@ -20,5 +20,3 @@ blogPostRoutes
   .get(getBlogPostById)
   .put(validateBody(blogPostInputSchema), updateBlogPost)
   .delete(deleteBlogPost);
-
-export default blogPostRoutes;
