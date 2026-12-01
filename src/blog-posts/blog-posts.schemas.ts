@@ -1,4 +1,4 @@
-import { z } from 'zod/v4';
+import { z } from 'zod';
 import { Types } from 'mongoose';
 
 export const blogPostInputSchema = z

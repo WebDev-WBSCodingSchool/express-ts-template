@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
-import type { z } from 'zod/v4';
-import type { blogPostInputSchema, blogPostSchema } from '#schemas';
-import { BlogPost } from '#models';
+import type { z } from 'zod';
+import { BlogPost } from './blog-posts.model.ts';
+import type { blogPostInputSchema, blogPostSchema } from './blog-posts.schemas.ts';
 
 type BlogPostInputDTO = z.infer<typeof blogPostInputSchema>;
 type BlogPostDTO = z.infer<typeof blogPostSchema>;
@@ -10,7 +10,7 @@ export const createBlogPost: RequestHandler<unknown, BlogPostDTO, BlogPostInputD
   req,
   res
 ) => {
-  const newPost = await BlogPost.create<BlogPostInputDTO>(req.body);
+  const newPost = await BlogPost.create(req.body);
   res.status(201).json(newPost);
 };
 
@@ -35,7 +35,9 @@ export const updateBlogPost: RequestHandler<{ id: string }, BlogPostDTO, BlogPos
   req,
   res
 ) => {
-  const updated = await BlogPost.findByIdAndUpdate(req.params.id, req.body, { new: true }).lean();
+  const updated = await BlogPost.findByIdAndUpdate(req.params.id, req.body, {
+    returnDocument: 'after'
+  }).lean();
   if (!updated) throw new Error('Post not found', { cause: { status: 404 } });
   res.status(200).json(updated);
 };
