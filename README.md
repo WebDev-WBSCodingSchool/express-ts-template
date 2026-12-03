@@ -6,10 +6,10 @@ The code is organised by feature. Each feature folder holds its routes, controll
 
 ## Quick start
 
-You need the latest LTS of Node.js and a MongoDB connection string (a local MongoDB or MongoDB Atlas).
+You need the latest LTS of Node.js and a MongoDB connection string (a local MongoDB or MongoDB Atlas). This is the `mongodb` branch of the template; `main` is the same starter without MongoDB.
 
 ```bash
-git clone https://github.com/WebDev-WBSCodingSchool/express-ts-template.git your-project-name
+git clone -b mongodb https://github.com/WebDev-WBSCodingSchool/express-ts-template.git your-project-name
 cd your-project-name
 rm -rf .git
 git init
