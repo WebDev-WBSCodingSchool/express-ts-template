@@ -1,14 +1,12 @@
-import '#db';
 import express from 'express';
 import { errorHandler, notFoundHandler } from '#middleware';
-import { blogPostRoutes } from './blog-posts/blog-posts.routes.ts';
 
 const app = express();
 const port = process.env.PORT || '3000';
 
 app.use(express.json());
 
-app.use('/posts', blogPostRoutes);
+// Mount your feature routers here, for example: app.use('/users', userRoutes);
 app.use('*splat', notFoundHandler);
 app.use(errorHandler);
 
