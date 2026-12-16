@@ -79,6 +79,6 @@ An invalid body returns `400` with the validation messages. An id that does not 
 | --------------- | -------------------------------------------------------------------------- |
 | `npm run dev`   | Run `src/app.ts` with Node, restart on save, read `.env.development.local` |
 | `npm run build` | Compile `src/` to JavaScript in `dist/`                                    |
-| `npm start`     | Build first, then run `dist/app.js` with `.env.production.local`           |
+| `npm start`     | Run `dist/app.js` after `npm run build` with `.env.production.local`       |
 
 For `npm start`, create `.env.production.local` with the same variables as the development file.
