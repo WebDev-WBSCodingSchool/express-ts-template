@@ -86,7 +86,7 @@ import { errorHandler, notFoundHandler, validateBody } from '#middleware';
 | --------------- | ----------------------------------------------------------------------------------- |
 | `npm run dev`   | Run `src/app.ts` with Node, restart on save, read `.env.development.local` if found |
 | `npm run build` | Compile `src/` to JavaScript in `dist/`                                             |
-| `npm start`     | Build first, then run `dist/app.js`, read `.env.production.local` if found          |
+| `npm start`     | Run `dist/app.js` after `npm run build`, read `.env.production.local` if found      |
 
 ## MongoDB version
 
